@@ -6,3 +6,5 @@
 .direnv/
 .envrc
 generated-docs/
+
+.roc-fuzz/

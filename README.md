@@ -39,3 +39,13 @@ See [examples](examples/) for a runnable program.
 ## Documentation
 
 View the brief API documentation at [https://niclas-ahden.github.io/roc-crc32/](https://niclas-ahden.github.io/roc-crc32/).
+
+## Fuzz testing
+
+Run `roc tests.roc` on Apple silicon macOS or x86-64 Linux. It checks the
+streaming model, runs the declared examples and explores a short campaign.
+The target compares the optimized CRC32 implementation against an independent
+bitwise model after each chunk and checks the one-shot checksum as well.
+
+To run a longer campaign after building the target, use
+`.roc-fuzz/crc32-streaming run .roc-fuzz/campaign --time=30`.
